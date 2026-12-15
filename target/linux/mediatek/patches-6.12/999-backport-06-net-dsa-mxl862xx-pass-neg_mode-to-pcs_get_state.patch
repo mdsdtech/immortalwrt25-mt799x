@@ -1,0 +1,39 @@
+From: Antigravity <mdsdtech98@gmail.com>
+Subject: [PATCH] net: dsa: mxl862xx: pass neg_mode to pcs_get_state and c22 state decoder
+
+Adapt mxl862xx-phylink.c to the Linux 6.14 phylink neg_mode API backported
+by 999-backport-02 and 999-backport-03 in mediatek/patches-6.12.
+
+---
+ drivers/net/dsa/mxl862xx/mxl862xx-phylink.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+--- a/drivers/net/dsa/mxl862xx/mxl862xx-phylink.c
++++ b/drivers/net/dsa/mxl862xx/mxl862xx-phylink.c
+@@ -128,6 +128,7 @@ static int mxl862xx_legacy_pcs_config(st
+ }
+ 
+ static void mxl862xx_legacy_pcs_get_state(struct phylink_pcs *pcs,
++					  unsigned int neg_mode,
+ 					  struct phylink_link_state *state)
+ {
+ 	struct mxl862xx_pcs *mpcs = pcs_to_mxl862xx_pcs(pcs);
+@@ -345,6 +346,7 @@ static int mxl862xx_xpcs_get_pcs_state(s
+ }
+ 
+ static void mxl862xx_pcs_get_state(struct phylink_pcs *pcs,
++				   unsigned int neg_mode,
+ 				   struct phylink_link_state *state)
+ {
+ 	struct mxl862xx_pcs *mpcs = pcs_to_mxl862xx_pcs(pcs);
+@@ -379,8 +381,8 @@ static void mxl862xx_pcs_get_state(struc
+ 	case PHY_INTERFACE_MODE_QSGMII:
+ 		bmsr = (state->link ? BMSR_LSTATUS : 0) |
+ 		       (state->an_complete ? BMSR_ANEGCOMPLETE : 0);
+-		phylink_mii_c22_pcs_decode_state(state, bmsr,
+-						 le16_to_cpu(st.lpa.cl37));
++		phylink_mii_c22_pcs_decode_state(state, neg_mode,
++						 bmsr, le16_to_cpu(st.lpa.cl37));
+ 		break;
+ 
+ 	case PHY_INTERFACE_MODE_USXGMII:
