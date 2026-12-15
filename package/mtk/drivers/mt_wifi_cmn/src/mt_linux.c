@@ -212,7 +212,12 @@ EXPORT_SYMBOL(mt_devm_kzalloc);
 
 int mt_init_dummy_netdev(struct net_device *dev)
 {
+#if (KERNEL_VERSION(6, 12, 0) <= LINUX_VERSION_CODE)
+	init_dummy_netdev(dev);
+	return 0;
+#else
 	return init_dummy_netdev(dev);
+#endif
 }
 EXPORT_SYMBOL(mt_init_dummy_netdev);
 
