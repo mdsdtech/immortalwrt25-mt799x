@@ -769,7 +769,7 @@ v1: Initial sysfs LED support for MT7987 2.5G PHY.
  	if (reg & MD32_EN) {
  		phy_set_bits(phydev, MII_BMCR, BMCR_RESET);
  		usleep_range(10000, 11000);
-@@ -411,91 +577,59 @@ static int mt7988_2p5ge_phy_load_fw(stru
+@@ -411,90 +577,59 @@ static int mt7988_2p5ge_phy_load_fw(stru
  	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_HOST_CMD2, 0x00df);
  
  	for (i = 0; i < MT7988_2P5GE_PMB_FW_SIZE - 1; i += 4)
@@ -836,9 +836,8 @@ v1: Initial sysfs LED support for MT7987 2.5G PHY.
 -
 -	/* Setup LED */
 -	phy_set_bits_mmd(phydev, MDIO_MMD_VEND2, MTK_PHY_LED0_ON_CTRL,
--			 MTK_PHY_LED_ON_POLARITY | MTK_PHY_LED_ON_LINK10 |
--			 MTK_PHY_LED_ON_LINK100 | MTK_PHY_LED_ON_LINK1000 |
--			 MTK_PHY_LED_ON_LINK2500);
+-			 MTK_PHY_LED_ON_LINK10 | MTK_PHY_LED_ON_LINK100 |
+-			 MTK_PHY_LED_ON_LINK1000 | MTK_PHY_LED_ON_LINK2500);
 -	phy_set_bits_mmd(phydev, MDIO_MMD_VEND2, MTK_PHY_LED1_ON_CTRL,
 -			 MTK_PHY_LED_ON_FDX | MTK_PHY_LED_ON_HDX);
 -
