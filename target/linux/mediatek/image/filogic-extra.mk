@@ -42,7 +42,7 @@ define Device/mediatek_mt7988d-rfb
 endef
 TARGET_DEVICES += mediatek_mt7988d-rfb
 
-define Device/bananapi_bpi-r4-pro-common
+define Device/bananapi_bpi-r4-pro-sdk-common
   DEVICE_VENDOR := Bananapi
   DEVICE_DTS_DIR := $(DTS_DIR)/
   DEVICE_DTS_LOADADDR := 0x45f00000
@@ -68,7 +68,7 @@ define Device/bananapi_bpi-r4-pro
   DEVICE_MODEL := BPi-R4-PRO
   DEVICE_DTS := mt7988a-bananapi-bpi-r4-pro
   DEVICE_DTS_CONFIG := config-mt7988a-bananapi-bpi-r4-pro
-  $(call Device/bananapi_bpi-r4-pro-common)
+  $(call Device/bananapi_bpi-r4-pro-sdk-common)
 endef
 TARGET_DEVICES += bananapi_bpi-r4-pro
 
