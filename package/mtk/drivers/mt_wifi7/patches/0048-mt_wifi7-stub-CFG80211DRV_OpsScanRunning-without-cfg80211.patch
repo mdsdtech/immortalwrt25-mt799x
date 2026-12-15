@@ -1,0 +1,17 @@
+--- a/mt_wifi/include/os/cfg80211/cfg80211extr.h
++++ b/mt_wifi/include/os/cfg80211/cfg80211extr.h
+@@ -167,7 +167,14 @@
+ 
+ /* Scan Releated */
+ #if defined(CONFIG_STA_SUPPORT) || defined(APCLI_CFG80211_SUPPORT)
++#ifdef RT_CFG80211_SUPPORT
+ BOOLEAN CFG80211DRV_OpsScanRunning(VOID *pAdOrg);
++#else
++static inline BOOLEAN CFG80211DRV_OpsScanRunning(VOID *pAdOrg)
++{
++	return FALSE;
++}
++#endif /* RT_CFG80211_SUPPORT */
+ #endif /*CONFIG_STA_SUPPORT*/
+ 
+ BOOLEAN CFG80211DRV_OpsScanSetSpecifyChannel(
