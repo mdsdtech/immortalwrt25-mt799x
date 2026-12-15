@@ -23,7 +23,7 @@ Subject: [PATCH] net: pcs: mtk-lynxi: add autoneg off
 
 --- a/drivers/net/pcs/pcs-mtk-lynxi.c
 +++ b/drivers/net/pcs/pcs-mtk-lynxi.c
-@@ -142,26 +142,17 @@ static void mtk_pcs_lynxi_get_state(stru
+@@ -142,28 +142,18 @@ static void mtk_pcs_lynxi_get_state(stru
  				    struct phylink_link_state *state)
  {
  	struct mtk_pcs_lynxi *mpcs = pcs_to_mtk_pcs_lynxi(pcs);
