@@ -1,0 +1,21 @@
+--- a/mt_wifi/sta/sta_cfg.c
++++ b/mt_wifi/sta/sta_cfg.c
+@@ -6767,6 +6767,18 @@
+  *Note:
+  *========================================================================
+  */
++#ifndef CFG80211_SUPPORT
++#define MTK_CMD_STA_IOCTL_PMA_SA_FLUSH		0x01
++#define MTK_CMD_STA_IOCTL_PMA_SA_REMOVE		0x02
++#define MTK_CMD_STA_IOCTL_PMA_SA_ADD		0x03
++struct mt_priv_pmksa_info {
++	u32 Cmd;
++	u8 *pBssid;
++	u8 *pPmkid;
++	void *pNetDev;
++};
++#endif /* !CFG80211_SUPPORT */
++
+ INT RtmpIoctl_rt_ioctl_siwpmksa(
+ 	struct _RTMP_ADAPTER *pAd,
+ 	struct mt_priv_pmksa_info *pIoctlPmaSa)
