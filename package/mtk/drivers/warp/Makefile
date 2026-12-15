@@ -52,7 +52,7 @@ define Build/Compile
 		ARCH="$(LINUX_KARCH)" \
 		M="$(PKG_BUILD_DIR)" \
 		$(foreach c, $(PKG_KCONFIG),$(if $(CONFIG_$c),CONFIG_$(c)=$(CONFIG_$(c)))) \
-		KCFLAGS="-Wno-error=missing-prototypes -Wno-error=implicit-function-declaration" \
+		KCFLAGS="-Wno-error=missing-prototypes -Wno-error=implicit-function-declaration -Wno-error=old-style-declaration" \
 		modules
 endef
 
