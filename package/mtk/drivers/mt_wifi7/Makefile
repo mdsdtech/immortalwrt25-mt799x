@@ -398,7 +398,7 @@ endif
 KCFLAGS += $(if $(CONFIG_MTK_WIFI7_OSAL_SUPPORT), -DMT_WIFI_COMMON_SUPPORT -DMT_WIFI_OSAL_SUPPORT -I$(STAGING_DIR)/usr/include/mt_wifi -I$(STAGING_DIR)/usr/include/mt_wifi/os)
 
 KCFLAGS += -Wno-error=missing-prototypes -Wno-error=implicit-function-declaration -Wno-empty-body \
-	-Wno-error=empty-body -Wno-unused-but-set-parameter -Wno-unused-variable -Wno-error=implicit-fallthrough
+	-Wno-error=empty-body -Wno-unused-but-set-parameter -Wno-unused-variable -Wno-error=implicit-fallthrough -Wno-error=attribute-warning
 
 define collect_module_symvers
 	realdir=$$$$(readlink -f $(PKG_BUILD_DIR))/mt_wifi_ap; \
