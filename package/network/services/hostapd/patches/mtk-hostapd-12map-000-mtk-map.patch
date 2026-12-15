@@ -75,7 +75,7 @@ Index: hostapd-2022-07-29-b704dc72/src/wps/wps_attr_build.c
  #include "crypto/random.h"
  #include "common/ieee802_11_defs.h"
  #include "wps_i.h"
-+#ifdef CONFIG_MTK_MAP
++#if defined(CONFIG_MTK_MAP) && !defined(HOSTAPD)
 +#include "wpa_supplicant_i.h"
 +#endif /* CONFIG_MTK_MAP */
  
@@ -85,7 +85,7 @@ Index: hostapd-2022-07-29-b704dc72/src/wps/wps_attr_build.c
  	return 0;
  }
  
-+#ifdef CONFIG_MTK_MAP
++#if defined(CONFIG_MTK_MAP) && !defined(HOSTAPD)
 +int wps_build_dpp_uri(struct wps_data *wps, struct wpabuf *msg)
 +{
 +	struct wpa_supplicant *wpa = (struct wpa_supplicant *)wps->wps->cb_ctx;
@@ -165,7 +165,7 @@ Index: hostapd-2022-07-29-b704dc72/src/wps/wps_enrollee.c
  #include "crypto/random.h"
  #include "wps_i.h"
  #include "wps_dev_attr.h"
-+#ifdef CONFIG_MTK_MAP
++#if defined(CONFIG_MTK_MAP) && !defined(HOSTAPD)
 +#include "wpa_supplicant_i.h"
 +#include "common/wpa_ctrl.h"
 +#endif /* CONFIG_MTK_MAP */
@@ -200,7 +200,7 @@ Index: hostapd-2022-07-29-b704dc72/src/wps/wps_i.h
  int wps_build_mac_addr(struct wpabuf *msg, const u8 *addr);
  int wps_build_rf_bands_attr(struct wpabuf *msg, u8 rf_bands);
  int wps_build_ap_channel(struct wpabuf *msg, u16 ap_channel);
-+#ifdef CONFIG_MTK_MAP
++#if defined(CONFIG_MTK_MAP) && !defined(HOSTAPD)
 +int wps_build_dpp_uri(struct wps_data *wps, struct wpabuf *msg);
 +#endif /* CONFIG_MTK_MAP */
  
