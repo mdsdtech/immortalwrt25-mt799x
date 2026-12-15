@@ -152,7 +152,9 @@ Signed-off-by: Bo-Cun Chen <bc-bocun.chen@mediatek.com>
  	/* Read the BMSR and LPA */
  	if (regmap_read(mpcs->regmap, SGMSYS_PCS_CONTROL_1, &bm) ||
  	    regmap_read(mpcs->regmap, SGMSYS_PCS_ADVERTISE, &adv)) {
-@@ -152,19 +178,33 @@ static void mtk_pcs_lynxi_get_state(stru
+@@ -151,20 +177,34 @@ static void mtk_pcs_lynxi_get_state(stru
+-		state->link = false;
++		state.link = false;
  		return;
  	}
  
